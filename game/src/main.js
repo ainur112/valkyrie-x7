@@ -425,13 +425,13 @@ function applyShotScene(shot) {
     pose(ring[4].x - 30, ring[4].z + 90, 96, 24, 0.06, 0.62, 152, 0, 0.3, 'sunset', 'chase');
     flight.fuel = 47;
   } else {
-    pose(AIRBASE.x, AIRBASE.z + 470, 34, 2, -0.11, 0.02, 74, 1, 1, 'storm', 'chase');
+    pose(AIRBASE.x, AIRBASE.z + 470, 26, 0, -0.11, 0.02, 74, 1, 1, 'storm', 'chase');
     flight.fuel = 22;
     flight.hull = 88;
   }
   updateTargetRings(mission, 0.6, flight.position);
   jet.visible = shot !== 2;
-  setLandingGearDeployment(jet, shot === 4 ? 1 : 0);
+  setLandingGearDeployment(jet, flight.gear);
   animateControlSurfaces(jet, { aileron: Math.sign(flight.roll) * 0.4, elevator: 0, rudder: 0, burn: 0.7 });
   hud.context.clearRect(0, 0, hud.size.width, hud.size.height);
   renderAvionicsHud(hud, hudData());

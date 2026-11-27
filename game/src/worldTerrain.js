@@ -444,19 +444,19 @@ const PRESETS = {
   sunset: {
     sun: new THREE.Vector3(-0.75, 0.19, 0.62).normalize(),
     zenith: '#3f6fae', horizon: '#ffc47a', sunColor: '#ffd7a0',
-    light: '#ffc480', lightI: 1.5, ambient: '#7d6a86', ambientI: 0.55, fog: '#e8b183', fogI: 0.9,
+    light: '#ffc480', lightI: 1.5, fill: 1.1, ambient: '#7d6a86', ambientI: 0.55, fog: '#e8b183', fogI: 0.9,
     oceanSky: '#c19d86', oceanDeep: '#1d3f56', exposure: 1.06,
   },
   noon: {
     sun: new THREE.Vector3(0.32, 0.86, 0.4).normalize(),
     zenith: '#1a63b8', horizon: '#d5eaf7', sunColor: '#fff8e6',
-    light: '#fff6e2', lightI: 2.1, ambient: '#9dc0dd', ambientI: 0.72, fog: '#cfe3f0', fogI: 1.5,
+    light: '#fff6e2', lightI: 2.1, fill: 0.5, ambient: '#9dc0dd', ambientI: 0.72, fog: '#cfe3f0', fogI: 1.5,
     oceanSky: '#a8cee8', oceanDeep: '#0a3c60', exposure: 1.0,
   },
   storm: {
     sun: new THREE.Vector3(0.55, 0.34, -0.72).normalize(),
     zenith: '#2c3d52', horizon: '#8fa3b4', sunColor: '#cfd8e2',
-    light: '#b9c7d4', lightI: 1.15, ambient: '#5d6e80', ambientI: 0.75, fog: '#7f92a2', fogI: 1.2,
+    light: '#b9c7d4', lightI: 1.15, fill: 0.7, ambient: '#5d6e80', ambientI: 0.75, fog: '#7f92a2', fogI: 1.2,
     oceanSky: '#6f889b', oceanDeep: '#16303f', exposure: 0.94,
   },
 };
@@ -480,6 +480,7 @@ export function setLightingPreset(scene, name) {
   light.color.set(preset.light);
   light.intensity = preset.lightI;
   light.position.copy(preset.sun).multiplyScalar(4000);
+  scene.userData.fill.intensity = preset.fill;
   scene.userData.ambient.color.set(preset.ambient);
   scene.userData.ambient.intensity = preset.ambientI;
   scene.userData.hemi.color.set(preset.horizon);
@@ -512,7 +513,13 @@ export function buildLighting(scene, renderer) {
   const hemi = new THREE.HemisphereLight('#cfe4f2', '#0a3a5c', 0.55);
   scene.add(ambient, hemi);
 
+  // A fill from behind the chase camera keeps the jet readable when it is flying into the sun.
+  const fill = new THREE.DirectionalLight('#cfe4ff', 0.8);
+  fill.position.set(2200, 1400, -2600);
+  scene.add(fill);
+
   scene.userData.sunLight = sun;
+  scene.userData.fill = fill;
   scene.userData.ambient = ambient;
   scene.userData.hemi = hemi;
   scene.userData.renderer = renderer;

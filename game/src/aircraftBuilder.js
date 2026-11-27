@@ -3,8 +3,8 @@
 // afterburners. Nothing here is loaded: every panel is geometry.
 const THREE = window.THREE;
 
-const BODY = new THREE.MeshStandardMaterial({ color: '#98a3ad', roughness: 0.42, metalness: 0.62 });
-const PANEL = new THREE.MeshStandardMaterial({ color: '#5d6873', roughness: 0.5, metalness: 0.55 });
+const BODY = new THREE.MeshStandardMaterial({ color: '#c3cdd8', roughness: 0.36, metalness: 0.5 });
+const PANEL = new THREE.MeshStandardMaterial({ color: '#6d7a87', roughness: 0.5, metalness: 0.5 });
 const ACCENT = new THREE.MeshStandardMaterial({ color: '#ff8a3c', roughness: 0.38, metalness: 0.35 });
 const DARK = new THREE.MeshStandardMaterial({ color: '#1d2329', roughness: 0.62, metalness: 0.45 });
 const GLASS = new THREE.MeshPhysicalMaterial({
