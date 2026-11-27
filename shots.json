@@ -1,0 +1,6 @@
+[
+  { "name": "01-cover-runway-approach.png", "query": "?shot=1" },
+  { "name": "02-cockpit-instruments.png", "query": "?shot=2" },
+  { "name": "03-canyon-banking.png", "query": "?shot=3" },
+  { "name": "04-runway-touchdown.png", "query": "?shot=4" }
+]

@@ -1,0 +1,54 @@
+/* Overlay chrome: the boot board and the two full-screen canvases. The HUD itself is drawn by
+   hudRenderer.js on #hud, so everything here is layout and the type the boot board needs. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #070a10;
+  color: #e8f2ff;
+  font-family: "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+}
+#viewport, #hud { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#hud { pointer-events: none; }
+#boot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 9vw;
+  background: radial-gradient(circle at 30% 20%, rgba(9, 20, 38, .82), rgba(4, 7, 13, .95));
+  transition: opacity .35s ease;
+}
+#boot.hidden { opacity: 0; pointer-events: none; }
+#boot h1 {
+  margin: 0;
+  font-size: clamp(38px, 7vw, 92px);
+  letter-spacing: .16em;
+  font-weight: 800;
+  color: #f4f9ff;
+  text-shadow: 0 0 26px rgba(96, 196, 255, .55);
+}
+#boot .sub { margin: 0; font-size: 15px; letter-spacing: .34em; text-transform: uppercase; color: #8fd0ff; }
+#sortie-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+#sortie-list button {
+  font: inherit;
+  text-align: left;
+  min-width: 250px;
+  padding: 12px 16px;
+  color: #dceaff;
+  background: rgba(14, 30, 50, .72);
+  border: 1px solid rgba(120, 200, 255, .45);
+  border-radius: 4px;
+  cursor: pointer;
+}
+#sortie-list button:hover, #sortie-list button:focus-visible { background: rgba(30, 74, 118, .9); border-color: #8fd0ff; }
+#sortie-list b { display: block; font-size: 15px; letter-spacing: .06em; }
+#sortie-list span { font-size: 12.5px; color: #93b3d0; }
+#boot .keys, #boot .go { margin: 0; font-size: 12.5px; color: #82a0bd; }
+#boot .go { color: #ffb45e; letter-spacing: .2em; text-transform: uppercase; }
+.sr {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
